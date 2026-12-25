@@ -1988,8 +1988,8 @@ function renderAll(){ensureTheatre();if(ui.paint&&(S.step!==1||ui.paint.id!==ui.
 function exportData(){return JSON.stringify({version:3,toolVersion:TOOL_VERSION,exported:new Date().toISOString(),view:{tx:V.tx,ty:V.ty,k:V.k},...S})}
 
 /* ---- submission: readable fields for the research sheet + scene image ---- */
-function cueItems(){return S.items.filter(it=>['object','color','light','material','sense','zone'].includes(it.kind)||(['wall','floor','ceiling'].includes(it.kind)&&(it.color||it.material)))}
-function cueLabel(it){const k=KN[it.kind]||it.kind;let n=cueName(it);if(['wall','floor','ceiling'].includes(it.kind)){const bits=[];if(it.color)bits.push('顏色 '+it.color);if(it.material){const m=(typeof mat==='function'&&mat(it.material))||{};bits.push('材質 '+(m.name||it.material))}n=bits.join('、')}return `${k}｜${n}`}
+function cueItems(){return S.items.slice()} /* 與工具內排序、決定延續使用的線索完全相同 */
+function cueLabel(it){const k=KN[it.kind]||it.kind;let n=cueName(it)||'';if(['wall','floor','ceiling'].includes(it.kind)&&it.material&&!/材質|·/.test(n)){const m=(typeof mat==='function'&&mat(it.material))||{};n+=' · '+(m.name||it.material)}return `${k}｜${n}`}
 function researchPayload(){
   const st=(STATUS.find(x=>x[0]===S.home.status)||[,''])[1];const status=S.home.status==='other'&&S.home.statusOther?`其他：${S.home.statusOther}`:st;
   const dur=[S.home.years?S.home.years+' 年':'',S.home.months?S.home.months+' 個月':''].filter(Boolean).join(' ');
