@@ -701,9 +701,9 @@ body.noleft .zoom{left:calc(var(--u)*48)!important}
 .center::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity 1.2s ease;
   background:radial-gradient(ellipse 60% 58% at var(--vx,50%) 52%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.96) 100%)}
 body.film .center::after{opacity:1}
-.sub{top:calc(var(--u)*556)!important;bottom:auto!important;transform:translateX(-50%)!important;max-width:calc(var(--u)*520)!important;z-index:7}
-.sub p{font-size:max(9px,calc(var(--u)*13))!important}
-.sub span{background:rgba(0,0,0,.8)!important;color:#F4F4F2!important}
+.sub{top:calc(var(--u)*566)!important;bottom:auto!important;transform:translateX(-50%)!important;max-width:calc(var(--u)*520)!important;z-index:7}
+.sub p{font-size:max(9px,calc(var(--u)*14))!important;line-height:1.75!important}
+.sub span{background:rgba(0,0,0,.55)!important;padding:calc(var(--u)*2) calc(var(--u)*8)!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#F4F4F2!important}
 .sub em{font-family:var(--hu)!important;font-size:max(9px,calc(var(--u)*10))!important}
 
 /* curtain close */
@@ -898,7 +898,7 @@ const ROOM={x0:-560,x1:560,y0:-620,s:.78};
 function visArea(){const {W,H,r}=stageSize();let l=0,rr=W;const lp=$('left').getBoundingClientRect(),rp=$('right').getBoundingClientRect();
   if(getComputedStyle($('left')).position==='absolute'){l=getComputedStyle($('left')).display==='none'?0:lp.right-r.left;rr=getComputedStyle($('right')).display==='none'?r.width:rp.left-r.left}return {l,r:rr,w:Math.max(200,rr-l),H}}
 function setU(){window.U=Math.min(innerWidth/1350,innerHeight/650);document.documentElement.style.setProperty('--u',U+'px');document.documentElement.style.setProperty('--cu',(U*530/470)+'px');document.documentElement.style.setProperty('--oy',Math.max(0,(innerHeight-650*U)/2)+'px')}setU();
-function initView(force){if(V.init&&!force)return;const v=visArea();const b=S.step<=1;V.k=(b?.295:.34)*U;V.ty=(b?432:(S.step===4?412:395))*U;V.tx=v.l+v.w/2;V.init=true;if(!b)fitContent(v)} function fitContent(v){const {H}=stageSize();const top=(S.step===4?40:96)*U,bot=H-(S.step===4?110:40)*U;let k=V.k,tx=V.tx,ty=V.ty;   const vis={x0:(v.l+10*U-tx)/k,x1:(v.r-10*U-tx)/k,y0:(top-ty)/k,y1:(bot-ty)/k};let b=null;   for(const it of S.items){if(!['object','color','sense','material','light'].includes(it.kind))continue;let q=null;try{q=bbox(it)}catch(e){}if(!q)continue;     b=b?{x0:Math.min(b.x0,q.x),y0:Math.min(b.y0,q.y),x1:Math.max(b.x1,q.x+q.w),y1:Math.max(b.y1,q.y+q.h)}:{x0:q.x,y0:q.y,x1:q.x+q.w,y1:q.y+q.h}}   if(S.figure&&S.figure.placed){const fx=S.figure.x,fy=S.figure.y;if(b){b.x0=Math.min(b.x0,fx-60);b.x1=Math.max(b.x1,fx+60);b.y0=Math.min(b.y0,fy-260)}}   if(!b||(b.x0>=vis.x0&&b.x1<=vis.x1&&b.y0>=vis.y0&&b.y1<=vis.y1))return;   const m=30,u={x0:Math.min(vis.x0,b.x0-m),x1:Math.max(vis.x1,b.x1+m),y0:Math.min(vis.y0,b.y0-m),y1:Math.max(vis.y1,b.y1+m)};   k=Math.min((v.w-20*U)/(u.x1-u.x0),(bot-top)/(u.y1-u.y0));V.k=k;V.tx=v.l+v.w/2-(u.x0+u.x1)/2*k;V.ty=(top+bot)/2-(u.y0+u.y1)/2*k}
+function initView(force){if(V.init&&!force)return;const v=visArea();const b=S.step<=1;V.k=(b?.295:.34)*U;V.ty=(b?432:(S.step===4?428:395))*U;V.tx=v.l+v.w/2;V.init=true;if(!b)fitContent(v)} function fitContent(v){const {H}=stageSize();const top=(S.step===4?56:96)*U,bot=H-(S.step===4?110:40)*U;let k=V.k,tx=V.tx,ty=V.ty;   const vis={x0:(v.l+10*U-tx)/k,x1:(v.r-10*U-tx)/k,y0:(top-ty)/k,y1:(bot-ty)/k};let b=null;   for(const it of S.items){if(!['object','color','sense','material','light'].includes(it.kind))continue;let q=null;try{q=bbox(it)}catch(e){}if(!q)continue;     b=b?{x0:Math.min(b.x0,q.x),y0:Math.min(b.y0,q.y),x1:Math.max(b.x1,q.x+q.w),y1:Math.max(b.y1,q.y+q.h)}:{x0:q.x,y0:q.y,x1:q.x+q.w,y1:q.y+q.h}}   if(S.figure&&S.figure.placed){const fx=S.figure.x,fy=S.figure.y;if(b){b.x0=Math.min(b.x0,fx-60);b.x1=Math.max(b.x1,fx+60);b.y0=Math.min(b.y0,fy-260)}}   if(!b||(b.x0>=vis.x0&&b.x1<=vis.x1&&b.y0>=vis.y0&&b.y1<=vis.y1))return;   const m=30,u={x0:Math.min(vis.x0,b.x0-m),x1:Math.max(vis.x1,b.x1+m),y0:Math.min(vis.y0,b.y0-m),y1:Math.max(vis.y1,b.y1+m)};   k=Math.min((v.w-20*U)/(u.x1-u.x0),(bot-top)/(u.y1-u.y0));V.k=k;V.tx=v.l+v.w/2-(u.x0+u.x1)/2*k;V.ty=(top+bot)/2-(u.y0+u.y1)/2*k}
 function toWorld(cx,cy){const {r}=stageSize();return {x:(cx-r.left-V.tx)/V.k,y:(cy-r.top-V.ty)/V.k}}
 function setWorldT(){const g=$('world');if(g)g.setAttribute('transform',`translate(${V.tx} ${V.ty}) scale(${V.k})`);positionOverlays()}
 function visBounds(){const {W,H}=stageSize();const x0=(-V.tx)/V.k,x1=(W-V.tx)/V.k,y0=(-V.ty)/V.k,y1=(H-V.ty)/V.k;const mx=(x1-x0),my=(y1-y0);return {x0:x0-mx,x1:x1+mx,y0:y0-my,y1:y1+my}}
@@ -1144,7 +1144,7 @@ function objLight(it){
 }
 function objMaskDefs(it){
   const o=art(it);const b=bbox(it);const L=lightsFor(it.x,it.y)[0];const dir=(it.x-L.x)>=0?1:-1;
-  return `<mask id="mk-${it.id}" maskUnits="userSpaceOnUse" x="${b.x-10}" y="${b.y-10}" width="${b.w+20}" height="${b.h+20}"><g transform="${objT(it)}" fill="#fff" fill-rule="evenodd">${o.flat}</g></mask>
+  return `<mask id="mk-${it.id}" maskUnits="userSpaceOnUse" x="${b.x-10}" y="${b.y-10}" width="${b.w+20}" height="${b.h+20}"><g transform="${objT(it)}" fill="#fff" fill-rule="evenodd">${o.flat}</g><g transform="${objT(it)}" stroke="#000" stroke-width="1.5">${(o.raw.match(/<(?:rect|path|polygon|ellipse|circle)\b[^>]*fill="#fdfefe"[^>]*>/gi)||[]).join("").replace(/fill="#fdfefe"/gi,"fill=\"#000\"").replace(/stroke="[^"]*"/gi,"")}</g></mask>
   <linearGradient id="sh-${it.id}" gradientUnits="userSpaceOnUse" x1="${dir>0?b.x:b.x+b.w}" y1="${b.y}" x2="${dir>0?b.x+b.w:b.x}" y2="${b.y+b.h*.6}"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>`;
 }
 function objBody(it){
@@ -1990,21 +1990,23 @@ function cueLabel(it){const k=KN[it.kind]||it.kind;let n=cueName(it);if(['wall',
 function researchPayload(){
   const st=(STATUS.find(x=>x[0]===S.home.status)||[,''])[1];const status=S.home.status==='other'&&S.home.statusOther?`其他：${S.home.statusOther}`:st;
   const dur=[S.home.years?S.home.years+' 年':'',S.home.months?S.home.months+' 個月':''].filter(Boolean).join(' ');
-  const cues=cueItems();
-  const order=[];(S.visits||[]).forEach(v=>{const id=typeof v==='string'?v:(v&&(v.id||v.lead));const it=id&&find(id);if(it){const L=leadOf(it).id;if(!order.includes(L))order.push(L)}});
-  S.items.forEach(it=>{const L=leadOf(it).id;if(!order.includes(L))order.push(L)});
-  const narratives=order.map(id=>find(id)).filter(L=>L&&answered(L)).map(L=>({cues:mates(L.id).map(m=>cueName(find(m))).filter(Boolean).join('、'),text:[(L.answers.memory||'').trim(),(L.answers.story||'').trim()].filter(Boolean).join('\n')}));
-  const rank=(S.rank||[]).map(id=>find(id)).filter(Boolean).map(L=>({name:unitName(L),narrated:answered(L)?'有':'無'}));
+  const cues=cueItems();let ranked=[];try{ranked=rankUnits()}catch(e){ranked=S.rank||[]}
   const Z=Object.fromEntries(packZones().map(z=>[z[0],z[1]]));
-  const fates=cues.map(it=>({name:cueLabel(it),fate:it.pack?(Z[it.pack]||it.pack):'留在原處'}));
+  const told=new Set();
+  const rows=cues.map(it=>{const L=leadOf(it);let narr='';
+    if(answered(L)){if(!told.has(L.id)){told.add(L.id);const ms=mates(L.id);narr=(ms.length>1?'【與 '+ms.filter(m=>m!==it.id).map(m=>cueName(find(m))).filter(Boolean).join('、')+' 同一則】\n':'')+[(L.answers.memory||'').trim(),(L.answers.story||'').trim()].filter(Boolean).join('\n')}
+      else narr='（同「'+cues.filter(c=>leadOf(c).id===L.id).map(c=>cueName(c))[0]+'」那則敘事）'}
+    const r=ranked.indexOf(L.id);
+    return {cue:cueLabel(it),narrative:narr,rank:r>=0?String(r+1):'',fate:it.pack?(Z[it.pack]||it.pack):'留在原處'}});
+  const fd=figDef();
   return {runId:S.runId,submittedAt:new Date().toLocaleString('zh-TW',{hour12:false}),status,reason:S.home.reason||'',home:S.home.name||'',duration:dur,
-    cues:cues.map(cueLabel),narratives,rank,feel:S.feel||'',fates}}
+    period:fd?fd.name:'',periodWhy:(S.figure&&S.figure.why)||'',cueCount:cues.length,narrCount:told.size,feel:S.feel||'',rows}}
 async function submitToDB(){
   if(!S.runId)S.runId=new Date().toISOString().replace(/[:.]/g,'-')+'-'+uid();
   if(!DB||!UID){
     if(!SHEET_URL)return false;
-    let image=null;try{image=await sceneImage(1600,1000,'image/jpeg',.85)}catch(e){}
-    try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign(researchPayload(),{format:2,image,data:exportData()}))});return true}catch(e){return false}
+    let image=null;try{image=await sceneImage(3200,2000,'image/jpeg',.92)}catch(e){}
+    try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign(researchPayload(),{format:3,image,data:exportData()}))});return true}catch(e){return false}
   }
   try{await DB.doc(`sessions/${UID}/runs/${S.runId}`).set({submitted:new Date().toISOString(),home:S.home.name||'',items:S.items.length,data:exportData()});return true}catch(e){return false}}
 
@@ -2035,6 +2037,54 @@ function newRun(){HIST.u=[];HIST.r=[];HIST.last=null;try{localStorage.removeItem
   ensureTheatre();save();V.init=false;bodyFlags();initView(true);renderAll();window.scrollTo(0,0)}
 if(/[?&]new\b/.test(location.search)){try{localStorage.removeItem(KEY)}catch(e){}history.replaceState(null,'',location.pathname)}
 load();if(!S.home.status&&S.home.status!=='')S.home.status='';ensureTheatre();if(S.submitted){ui.exported=true;ui.saved=true}bodyFlags();if(S.step===6)ui.ctShow=true;renderAll();if(S.step===6){document.body.classList.add('closing');const t=$('ctitle');if(t)t.classList.add('on')}
+
+/* ---- 研究者重播模式：網址加 #researcher ---- */
+(function(){
+  if(location.hash!=='#researcher'){addEventListener('hashchange',()=>{if(location.hash==='#researcher')location.reload()});return}
+  const _set=Storage.prototype.setItem,_rm=Storage.prototype.removeItem;
+  Storage.prototype.setItem=function(k,v){if(k===KEY)return;return _set.call(this,k,v)};
+  Storage.prototype.removeItem=function(k){if(k===KEY)return;return _rm.call(this,k)};
+  submitToDB=async()=>{toast('重播模式不會送出資料');return false};
+  const css=document.createElement('style');css.textContent=`
+#rsPanel{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;font-family:var(--hu),system-ui,sans-serif}
+#rsPanel .bx{width:min(640px,90vw);background:#111;border:1.5px solid #E9E9E6;color:#F2F0EB;padding:26px 28px}
+#rsPanel h3{margin:0 0 6px;font-weight:400;font-size:20px}#rsPanel p{margin:0 0 14px;font-size:13px;line-height:1.7;opacity:.75}
+#rsPanel textarea{width:100%;height:200px;box-sizing:border-box;background:#1b1b22;color:#F2F0EB;border:1px solid #555;padding:10px;font:12px/1.5 ui-monospace,monospace;resize:vertical}
+#rsPanel .er{color:#ff9c8a;font-size:13px;min-height:20px;margin:8px 0 0}
+#rsPanel .bt{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+#rsPanel button,#rsBar button{background:none;border:1.5px solid #E9E9E6;color:#F2F0EB;border-radius:999px;padding:7px 18px;font:inherit;font-size:13px;cursor:pointer}
+#rsPanel button.pr,#rsBar button.pr{background:#F2F0EB;color:#111}
+#rsBar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:99998;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.78);border:1px solid #666;border-radius:999px;padding:6px 8px 6px 18px;color:#F2F0EB;font-family:var(--hu),system-ui,sans-serif;font-size:13px}
+#rsBar button{padding:5px 14px;font-size:12px}`;document.head.appendChild(css);
+  function cells(t){t=t.replace(/\r/g,'');const out=[];let i=0;
+    while(i<t.length){if(t[i]==='"'){let j=i+1,s='';for(;j<t.length;j++){if(t[j]==='"'){if(t[j+1]==='"'){s+='"';j++}else break}else s+=t[j]}out.push(s);i=j+1;while(i<t.length&&t[i]!=='\t'&&t[i]!=='\n')i++;i++}
+      else{let j=i;while(j<t.length&&t[j]!=='\t'&&t[j]!=='\n')j++;out.push(t.slice(i,j));i=j+1}}
+    return out}
+  function parse(t){t=t.trim();const tries=[];
+    const cs=cells(t);const k=cs.findIndex(c=>c.trim().startsWith('{'));if(k>=0)tries.push(cs.slice(k).join(''));
+    const a=t.indexOf('{');if(a>=0){tries.push(t.slice(a).replace(/\t/g,''));tries.push(t.slice(a).split('\t').join(''))}
+    for(const s of tries){try{const d=JSON.parse(s);if(d&&d.items)return d}catch(e){}
+      try{const d=JSON.parse(s.replace(/""/g,'"'));if(d&&d.items)return d}catch(e){}}
+    return null}
+  function bar(){let b=document.getElementById('rsBar');if(!b){b=document.createElement('div');b.id='rsBar';document.body.appendChild(b)}
+    b.innerHTML=`<span>研究者重播｜${esc(S.home.name||'（未命名）')}</span><button class="pr" id="rsPlay">▶ 播放回顧</button><button id="rsLoad">載入其他</button><button id="rsExit">離開</button>`;
+    b.querySelector('#rsPlay').onclick=()=>{if(S.step===4)startReplay();else go(4)};
+    b.querySelector('#rsLoad').onclick=panel;
+    b.querySelector('#rsExit').onclick=()=>{location.href=location.pathname}}
+  function loadData(d){['version','exported','view'].forEach(k=>delete d[k]);
+    RP.tok++;WALK.tok++;HIST.u=[];HIST.r=[];HIST.last=null;
+    document.body.classList.remove('closing','film');['curL','curR','ctitle','qcard','sub','expov','pkghost','figpick'].forEach(i=>{const e=$(i);if(e)e.remove()});
+    S=d;S.step=Math.min(S.step||4,5);ui={tab:'color',sel:null,qi:0,colorMode:'panel',matMode:'panel',view:'cards',exported:true,saved:true};
+    ensureTheatre();V.init=false;bodyFlags();initView(true);renderAll();bar();go(4)}
+  function panel(){let p=document.getElementById('rsPanel');if(p)p.remove();p=document.createElement('div');p.id='rsPanel';
+    p.innerHTML=`<div class="bx"><h3>研究者重播</h3><p>在試算表「原始資料」選取該受測者那一列「完整資料」開始往右的所有格子，複製後貼在下面。<br>資料只在這個瀏覽器裡播放，不會上傳，也不會影響你自己的場景。</p><textarea id="rsTxt" placeholder="在這裡貼上"></textarea><div class="er" id="rsEr"></div><div class="bt"><button id="rsCancel">取消</button><button class="pr" id="rsGo">載入</button></div></div>`;
+    document.body.appendChild(p);p.querySelector('#rsTxt').focus();
+    p.querySelector('#rsCancel').onclick=()=>{p.remove();if(!document.getElementById('rsBar'))location.href=location.pathname};
+    p.querySelector('#rsGo').onclick=()=>{const d=parse(p.querySelector('#rsTxt').value);if(!d){p.querySelector('#rsEr').textContent='讀不到資料，請確認從「完整資料」那格開始，往右的格子都有選到。';return}p.remove();loadData(d)}}
+  window.__rsParse=parse;window.__rsLoad=loadData;
+  panel();
+})();
+
 </script>
 
 
