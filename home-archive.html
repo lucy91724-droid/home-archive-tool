@@ -1930,6 +1930,9 @@ function sceneImage(OW,OH,type,q){return new Promise(res=>{
     const lg=new Image();lg.onload=()=>{const lw=OW*.17,lh=lw*lg.height/lg.width;x.drawImage(lg,OW*.03,OH*.035,lw,lh);res(c.toDataURL(type||'image/png',q||.9))};lg.onerror=()=>res(c.toDataURL(type||'image/png',q||.9));lg.src=A.logo};
   img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
 async function downloadPNG(){const u=await sceneImage(2400,1500,'image/png');if(!u){toast('圖片產生失敗');return}try{dl(fileBase()+'.png',u);log('download',{type:'png'})}catch(e){toast('這個環境無法下載圖片')}}
+function fittedSVG(OW,OH){const top=OH*.11,pad=OW*.04,bb=sceneBox(),aw=OW-pad*2,ah=OH-top-OH*.08;const sc=Math.min(aw/(bb.x1-bb.x0),ah/(bb.y1-bb.y0));
+  const tx=OW/2-(bb.x0+bb.x1)/2*sc,ty=top+ah/2-(bb.y0+bb.y1)/2*sc;
+  let svg=sceneSVG(true);svg=svg.replace(/(<g id="world" transform=")[^"]*(")/,`$1translate(${tx} ${ty}) scale(${sc})$2`).replace(/viewBox="[^"]*"/,`viewBox="0 0 ${OW} ${OH}"`);if(!/viewBox=/.test(svg.slice(0,400)))svg=svg.replace('<svg',`<svg viewBox="0 0 ${OW} ${OH}"`);return svg}
 function downloadHTML(){
   const D={};S.items.forEach(it=>{const L=leadOf(it);D[it.id]={n:cueName(it),m:[L.answers.memory||'',L.answers.story||''].map(s=>s.trim()).filter(Boolean).join('\n')}});
   const t=S.home.name||'';
@@ -1940,7 +1943,7 @@ function downloadHTML(){
 #h{position:fixed;bottom:20px;left:0;right:0;text-align:center;font-size:12px;opacity:.6;pointer-events:none}
 #c{position:fixed;width:300px;background:rgba(14,14,14,.9);border:1.5px solid #E9E9E6;padding:14px 16px;font-size:14px;line-height:1.75;display:none}
 #c b{display:block;font-weight:400;font-size:12px;opacity:.7;margin-bottom:6px}#c p{margin:0 0 6px;white-space:pre-wrap}</style></head>
-<body>${sceneSVG(true)}<div id="t">${esc(t)}</div><div id="h">點選線索，讀當時說的話</div><div id="c"></div>
+<body>${fittedSVG(1600,1000)}<div id="t">${esc(t)}</div><div id="h">點選線索，讀當時說的話</div><div id="c"></div>
 <script>const D=${JSON.stringify(D).replace(/</g,'\\u003c')};const c=document.getElementById('c');const e_=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
 document.querySelectorAll('.it').forEach(g=>g.addEventListener('click',ev=>{const d=D[g.dataset.id];if(!d)return;ev.stopPropagation();
 c.innerHTML='<b>'+e_(d.n)+'</b>'+(d.m?'<p>'+e_(d.m)+'</p>':'<p style="opacity:.6">（沒有留下文字）</p>');
