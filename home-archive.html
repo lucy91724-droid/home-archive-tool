@@ -1507,7 +1507,7 @@ function inspector(it){
   const tone=()=>it.color?srow('明度','暗','亮','data-hsl="2"',0,1,.01,hexToHsl(it.color)[2].toFixed(2))+srow('飽和度','低','高','data-hsl="1"',0,1,.01,hexToHsl(it.color)[1].toFixed(2)):'';
   const size=(mn,mx)=>srow('大小','小','大','data-p="size"',mn,mx,1,it.size);
   if(it.kind==='color')s+=size(80,900)+tone()+srow('邊界','清楚','暈開','data-p="blur"',0,1,.01,it.blur||0);
-  if(it.kind==='object')s+=size(120,760)+tone()+`<div class="crow"><span class="lbl">方向</span><span class="cs">${[['front','正面'],['left','靠左牆'],['right','靠右牆']].map(([k,n])=>`<button class="pillb ${(it.face||'front')===k?'on':''}" data-face="${k}">${n}</button>`).join('')}</span></div>`;
+  if(it.kind==='object')s+=size(120,760)+tone()+(((objById(it.ref)||{}).side)?`<div class="crow"><span class="lbl">方向</span><span class="cs">${[['front','正面'],['left','靠左牆'],['right','靠右牆']].map(([k,n])=>`<button class="pillb ${(it.face||'front')===k?'on':''}" data-face="${k}">${n}</button>`).join('')}</span></div>`:'');
   if(it.kind==='material')s+=size(80,420)+tone();
   if(it.kind==='sense')s+=`<div class="crow"><span class="lbl">描述</span><input class="tx" value="${esc(it.text)}" data-p="text" placeholder="用幾個字描述它"></div>`+size(80,520);
   if(it.kind==='light')s+=`<div class="crow"><span class="lbl">光源</span><span class="cs">${[['glow','散光'],['spot','聚光']].map(([t,n])=>`<button class="pillb ${(it.type||'glow')===t?'on':''}" data-lt="${t}">${n}</button>`).join('')}<i></i>${[['front','前方'],['back','背光']].map(([t,n])=>`<button class="pillb ${(it.depth||'front')===t?'on':''}" data-ld="${t}">${n}</button>`).join('')}</span></div>`
